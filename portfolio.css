@@ -58,7 +58,7 @@ body.portfolio {
   font-size: 0.9375rem;
 }
 
-.portfolio-nav a[aria-current='page'] {
+.portfolio-nav a[aria-current] {
   border-color: var(--portfolio-pink);
   background-color: var(--portfolio-paper);
   font-weight: 700;
@@ -231,7 +231,8 @@ body.portfolio {
   }
 
   .portfolio-nav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 0;
   }
 
