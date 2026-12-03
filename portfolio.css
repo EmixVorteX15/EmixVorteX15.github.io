@@ -178,6 +178,39 @@ body.portfolio {
   scroll-margin-top: 16px;
 }
 
+.portfolio-ple {
+  container: ple / inline-size;
+}
+
+.portfolio-ple-hint {
+  display: none;
+  margin: 12px 0 0;
+  color: var(--portfolio-muted);
+  font-size: 0.875rem;
+}
+
+.portfolio-ple-scroll {
+  max-width: 570px;
+  margin-top: 20px;
+  overflow: auto;
+}
+
+.portfolio-ple-scroll:focus-visible {
+  outline: 2px solid var(--portfolio-ink);
+  outline-offset: 2px;
+}
+
+.portfolio-ple-frame {
+  display: block;
+  border: 0;
+}
+
+@container ple (width < 570px) {
+  .portfolio-ple-hint {
+    display: block;
+  }
+}
+
 @media (max-width: 767px) {
   body.portfolio {
     display: block;
