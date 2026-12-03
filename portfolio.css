@@ -211,6 +211,22 @@ body.portfolio {
   }
 }
 
+body.portfolio,
+.portfolio :is(p, a, li, span, strong, b, dt, dd, button) {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  font-weight: 300 !important;
+}
+
+.portfolio :is(h1, h2, h3, h4, h5, h6, .portfolio-brand),
+.portfolio :is(h1, h2, h3, h4, h5, h6) :is(span, strong, b) {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  font-weight: 700 !important;
+}
+
+.portfolio .portfolio-brand span {
+  font-weight: 300 !important;
+}
+
 @media (max-width: 767px) {
   body.portfolio {
     display: block;
