@@ -92,12 +92,28 @@
   line-height: 1.65;
 }
 
-.diario-entry-photo {
+.diario-entry-body [data-visor] {
   clear: both;
   display: block;
   width: min(30%, 150px);
-  height: auto;
   margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.diario-entry-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .diario-entry-photo {
+    transition: transform 180ms ease-out;
+  }
+
+  [data-visor]:hover .diario-entry-photo {
+    transform: scale(1.04);
+  }
 }
 
 .diario-entry-photo-left {
@@ -117,6 +133,80 @@
 
 .diario-entry-body ul {
   display: flow-root;
+}
+
+body:has(.diario-visor[open]) {
+  overflow: hidden;
+}
+
+.diario-visor {
+  transform-origin: top left;
+  width: min(94vw, 1100px);
+  height: 90dvh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: repeating-conic-gradient(
+    from 8deg,
+    #45403c 0deg,
+    #2d2926 42deg,
+    #211e1b 45deg
+  );
+  color: var(--portfolio-ink);
+}
+
+.diario-visor[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.diario-visor::backdrop {
+  background: rgb(25 20 17 / 82%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diario-visor[open]::backdrop {
+    animation: diario-visor-fondo 380ms ease-out;
+  }
+
+  .diario-visor[open].is-closing::backdrop {
+    animation: diario-visor-fondo-cierre 380ms ease-in forwards;
+  }
+}
+
+@keyframes diario-visor-fondo-cierre {
+  to { opacity: 0; }
+}
+
+@keyframes diario-visor-fondo {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.diario-visor-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #28211d;
+}
+
+.diario-visor-scroll img {
+  display: block;
+  max-width: none;
+  height: auto;
+  margin-inline: auto;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.diario-visor-scroll.is-zoomed img {
+  cursor: grab;
+}
+
+.diario-visor-scroll.is-dragging img {
+  cursor: grabbing;
 }
 
 @container portfolio-content (width < 760px) {
