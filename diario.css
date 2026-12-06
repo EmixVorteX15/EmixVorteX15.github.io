@@ -32,7 +32,7 @@
   box-shadow: 0 2px 6px rgb(101 77 51 / 14%);
 }
 
-/* Reutilizar la misma portada horizontal en la tarjeta y al inicio de cada entrada. */
+/* Las tarjetas del diario usan siempre el formato 16:9. */
 .diario-cover {
   display: block;
   width: 100%;
@@ -42,8 +42,11 @@
   aspect-ratio: 16 / 9;
 }
 
+.diario-entry-cover {
+  aspect-ratio: 2 / 1;
+}
+
 .diario-cover-xerigots {
-  aspect-ratio: 4 / 1;
   object-position: center 62%;
 }
 
