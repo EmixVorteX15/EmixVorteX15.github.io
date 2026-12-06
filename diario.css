@@ -92,6 +92,8 @@
   display: flow-root;
   margin-top: 24px;
   line-height: 1.65;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .diario-entry-body [data-visor] {
