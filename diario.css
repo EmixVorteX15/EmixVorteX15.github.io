@@ -25,17 +25,26 @@
   text-underline-offset: 0.18em;
 }
 
-.diario-card img,
-.diario-entry-image {
+.diario-cover,
+.diario-entry-photo {
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 2px 6px rgb(101 77 51 / 14%);
+}
+
+/* Reutilizar la misma portada horizontal en la tarjeta y al inicio de cada entrada. */
+.diario-cover {
   display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
   object-position: center 54%;
+  aspect-ratio: 16 / 9;
 }
 
-.diario-card img {
-  aspect-ratio: 16 / 9;
+.diario-cover-xerigots {
+  aspect-ratio: 4 / 1;
+  object-position: center 62%;
 }
 
 .diario-card-body {
@@ -69,9 +78,45 @@
   margin-bottom: 24px;
 }
 
-.diario-entry-image {
-  aspect-ratio: 16 / 9;
-  border-radius: 4px;
+.diario-card time,
+.diario-entry-header time {
+  display: block;
+  margin-top: 8px;
+  color: var(--portfolio-muted);
+}
+
+.diario-entry-body {
+  display: flow-root;
+  max-width: 78ch;
+  margin-top: 24px;
+  line-height: 1.65;
+}
+
+.diario-entry-photo {
+  clear: both;
+  display: block;
+  width: min(30%, 150px);
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.diario-entry-photo-left {
+  float: left;
+  margin-right: clamp(12px, 3cqi, 24px);
+}
+
+.diario-entry-photo-right {
+  float: right;
+  margin-left: clamp(12px, 3cqi, 24px);
+}
+
+.diario-entry-photo-square {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.diario-entry-body ul {
+  display: flow-root;
 }
 
 @container portfolio-content (width < 760px) {
@@ -84,5 +129,4 @@
   .diario-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-
 }
