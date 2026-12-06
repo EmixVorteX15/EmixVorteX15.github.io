@@ -90,7 +90,6 @@
 
 .diario-entry-body {
   display: flow-root;
-  max-width: 78ch;
   margin-top: 24px;
   line-height: 1.65;
 }
