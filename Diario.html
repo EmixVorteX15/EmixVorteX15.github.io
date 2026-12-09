@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="nicepage.css">
     <link rel="stylesheet" href="portfolio.css">
     <link rel="stylesheet" href="diario.css">
+    <link rel="stylesheet" href="cocina.css">
+    <script defer src="cocina.js"></script>
   </head>
   <body class="u-body portfolio">
     <header class="portfolio-sidebar">
@@ -53,6 +55,17 @@
             </a>
           </article>
         </div>
+        <details id="cocina" open>
+          <summary>Servicios</summary>
+          <p>Selecciona una partida para ver sus entradas. Arrastra para girar y usa la rueda para acercarte.</p>
+          <div id="escena">
+            <canvas aria-label="Plano tridimensional de la cocina"></canvas>
+            <aside id="bocadillo" hidden aria-live="polite">
+              <button type="button" aria-label="Cerrar bocadillo">×</button>
+              <strong></strong><div></div>
+            </aside>
+          </div>
+        </details>
       </section>
     </main>
   </body>

@@ -1,0 +1,12 @@
+#cocina { margin-block: 32px 24px; border-block: 1px solid var(--portfolio-line); }
+#cocina summary { display: list-item; cursor: pointer; padding: 14px 0; font-family: inherit; font-size: 1.5rem; }
+#cocina summary::marker { color: var(--portfolio-ink); }
+#cocina a { color: var(--portfolio-ink); text-decoration: underline; text-decoration-color: var(--portfolio-pink); }
+#escena { position: relative; overflow: hidden; height: clamp(350px,61vh,760px); background: #e8e3d6; border-radius: 8px; }
+#escena canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#escena canvas:active { cursor: grabbing; }
+#cocina button { cursor: pointer; color: var(--portfolio-ink); font: inherit; }
+#bocadillo { position: absolute; width: min(250px,90%); padding: 14px; background: var(--portfolio-paper); border: 1px solid #b2a898; border-radius: 10px; box-shadow: 0 4px 16px #392b241c; font-size: 15px; }
+#bocadillo strong { display: block; margin-bottom: 5px; }
+#bocadillo button { float: right; background: transparent; border: 0; font-size: 20px; }
+#bocadillo a { display: block; }
