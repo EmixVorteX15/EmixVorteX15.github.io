@@ -96,6 +96,20 @@
   hyphens: auto;
 }
 
+.diario-entry-body a:not([data-visor]) {
+  color: var(--portfolio-ink);
+  background-color: var(--portfolio-mint);
+  text-decoration: underline;
+  text-decoration-color: var(--portfolio-pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.diario-entry-body a:not([data-visor]):is(:hover, :focus-visible) {
+  background-color: var(--portfolio-pink);
+  text-decoration-color: currentColor;
+}
+
 .diario-entry-body [data-visor] {
   clear: both;
   display: block;
